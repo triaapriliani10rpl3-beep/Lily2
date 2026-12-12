@@ -1,0 +1,8 @@
+{
+  "name": "LILY STORAGE",
+  "description": "Cloud Bucket Storage dengan desain futuristik bertema bunga lily hologram 3D, manajemen bucket & folder akademik, upload file real-time, serta kontrol akses berbasis role.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+@theme {
+  --color-soft-pink: #F6C8D8;
+  --color-blush-pink: #FCE4EC;
+  --color-dusty-rose: #D98BA8;
+  --color-rose-pink: #F472B6;
+  --color-holo-purple: #D8B4FE;
+  --color-pure-white: #FFFDFD;
+  --color-soft-gray: #F5F3F4;
+  --color-elegant-black: #191519;
+  --color-charcoal: #302830;
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #190e18;
+    color: #fffdfd;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Holographic Pink-Dominant Lily Glass Surfaces */
+.holo-card {
+  background: linear-gradient(
+    135deg,
+    rgba(62, 24, 50, 0.84) 0%,
+    rgba(31, 14, 28, 0.92) 55%,
+    rgba(72, 24, 54, 0.82) 100%
+  );
+  border: 1px solid rgba(249, 168, 212, 0.34);
+  box-shadow:
+    0 12px 36px rgba(18, 6, 16, 0.48),
+    inset 0 1px 0 rgba(255, 228, 244, 0.16);
+  backdrop-filter: blur(18px);
+}
+
+.holo-card-interactive {
+  background: linear-gradient(
+    135deg,
+    rgba(62, 24, 50, 0.84) 0%,
+    rgba(31, 14, 28, 0.92) 55%,
+    rgba(72, 24, 54, 0.82) 100%
+  );
+  border: 1px solid rgba(249, 168, 212, 0.34);
+  box-shadow:
+    0 12px 36px rgba(18, 6, 16, 0.48),
+    inset 0 1px 0 rgba(255, 228, 244, 0.16);
+  backdrop-filter: blur(18px);
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.holo-card-interactive:hover {
+  transform: translateY(-3px);
+  border-color: rgba(244, 114, 182, 0.65);
+  box-shadow:
+    0 18px 44px rgba(244, 114, 182, 0.26),
+    inset 0 1px 0 rgba(255, 228, 244, 0.26);
+}
+
+.holo-modal {
+  background: linear-gradient(
+    155deg,
+    rgba(58, 22, 48, 0.96) 0%,
+    rgba(28, 12, 25, 0.98) 60%,
+    rgba(68, 24, 52, 0.96) 100%
+  );
+  border: 1px solid rgba(249, 168, 212, 0.45);
+  box-shadow:
+    0 24px 70px rgba(244, 114, 182, 0.34),
+    inset 0 1px 0 rgba(255, 228, 244, 0.24);
+  backdrop-filter: blur(22px);
+}
+
+.holo-input {
+  background-color: rgba(28, 12, 24, 0.8);
+  border: 1px solid rgba(249, 168, 212, 0.32);
+  color: #fffdfd;
+}
+
+.holo-input::placeholder {
+  color: rgba(251, 207, 232, 0.48);
+}
+
+.holo-input:focus {
+  border-color: #f472b6;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.28);
+}
+
+.holo-input option {
+  background-color: #261221;
+  color: #fffdfd;
+}
+
+/* Cute Pop-Up Interactive Pink Hologram Buttons */
+.btn-holo-cute {
+  background: linear-gradient(135deg, #fce7f3 0%, #f9a8d4 44%, #f472b6 82%, #e8a2f8 100%);
+  color: #210c1b;
+  font-weight: 600;
+  box-shadow:
+    0 6px 20px rgba(244, 114, 182, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-holo-cute:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    0 10px 28px rgba(244, 114, 182, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  filter: brightness(1.04);
+}
+
+.btn-holo-cute:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.btn-holo-glass {
+  background: linear-gradient(135deg, rgba(249, 168, 212, 0.2) 0%, rgba(244, 114, 182, 0.14) 80%, rgba(216, 180, 254, 0.14) 100%);
+  border: 1px solid rgba(249, 168, 212, 0.4);
+  color: #fce4ec;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-holo-glass:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.02);
+  border-color: rgba(249, 168, 212, 0.8);
+  background: linear-gradient(135deg, rgba(249, 168, 212, 0.32) 0%, rgba(244, 114, 182, 0.24) 85%, rgba(216, 180, 254, 0.2) 100%);
+  box-shadow: 0 8px 22px rgba(244, 114, 182, 0.3);
+}
+
+.btn-holo-glass:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+/* Custom sleek pink holographic scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(26, 12, 23, 0.45);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(249, 168, 212, 0.65), rgba(244, 114, 182, 0.6));
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(249, 168, 212, 0.9), rgba(244, 114, 182, 0.85));
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow {
+    animation: none;
+  }
+}

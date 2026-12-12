@@ -1,0 +1,481 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User account profile, role, and bucket access permissions.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 150
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "user"]
+        },
+        "allowedBuckets": {
+          "type": "array",
+          "description": "List of bucket IDs accessible by this user."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "suspended"]
+        },
+        "department": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "role",
+        "allowedBuckets",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Bucket": {
+      "title": "Bucket",
+      "description": "Cloud storage bucket metadata and aggregate usage counters.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "capacityBytes": {
+          "type": "number"
+        },
+        "usedBytes": {
+          "type": "number"
+        },
+        "fileCount": {
+          "type": "number"
+        },
+        "folderCount": {
+          "type": "number"
+        },
+        "isDemo": {
+          "type": "boolean"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "capacityBytes",
+        "usedBytes",
+        "fileCount",
+        "folderCount",
+        "isDemo",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Folder": {
+      "title": "Folder",
+      "description": "Folder inside a storage bucket.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "bucketId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "parentFolderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdByName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "isDemo": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "bucketId",
+        "name",
+        "parentFolderId",
+        "createdBy",
+        "createdByName",
+        "isDemo",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FileItem": {
+      "title": "FileItem",
+      "description": "File metadata pointing to an object stored in Firebase Storage.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "bucketId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "bucketName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "folderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "folderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "extension": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "mimeType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "sizeBytes": {
+          "type": "number"
+        },
+        "storagePath": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "downloadURL": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "uploaderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "uploaderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "uploaderEmail": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 150
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "trashed"]
+        },
+        "trashedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "isDemo": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "bucketId",
+        "bucketName",
+        "folderId",
+        "folderName",
+        "name",
+        "extension",
+        "mimeType",
+        "sizeBytes",
+        "storagePath",
+        "downloadURL",
+        "uploaderId",
+        "uploaderName",
+        "uploaderEmail",
+        "status",
+        "trashedBy",
+        "isDemo",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Audit log of user and system actions across Lily Storage.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "userName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "userEmail": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 150
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "login",
+            "logout",
+            "upload",
+            "download",
+            "rename",
+            "delete",
+            "restore",
+            "move",
+            "create_folder",
+            "delete_folder",
+            "rename_folder",
+            "create_bucket",
+            "update_bucket",
+            "delete_bucket",
+            "settings_update",
+            "role_update"
+          ]
+        },
+        "targetType": {
+          "type": "string",
+          "enum": ["auth", "file", "folder", "bucket", "user", "settings"]
+        },
+        "targetName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "bucketId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "details": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "userName",
+        "userEmail",
+        "action",
+        "targetType",
+        "targetName",
+        "bucketId",
+        "details",
+        "createdAt"
+      ]
+    },
+    "SystemMeta": {
+      "title": "SystemMeta",
+      "description": "System initialization sentinel document.",
+      "type": "object",
+      "properties": {
+        "seeded": {
+          "type": "boolean"
+        },
+        "seededBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "seededAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["seeded", "seededBy", "seededAt"]
+    },
+    "FileChunk": {
+      "title": "FileChunk",
+      "description": "Base64-encoded binary slice of an uploaded file stored in Cloud Firestore.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fileId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "bucketId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "index": {
+          "type": "number"
+        },
+        "data": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 750000
+        },
+        "byteLength": {
+          "type": "number"
+        },
+        "uploaderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "fileId", "bucketId", "index", "data", "byteLength", "uploaderId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles, roles, and allowed bucket lists."
+    },
+    "/buckets/{bucketId}": {
+      "schema": { "$ref": "#/entities/Bucket" },
+      "description": "Top-level storage buckets."
+    },
+    "/folders/{folderId}": {
+      "schema": { "$ref": "#/entities/Folder" },
+      "description": "Folder hierarchy inside buckets."
+    },
+    "/files/{fileId}": {
+      "schema": { "$ref": "#/entities/FileItem" },
+      "description": "Metadata for uploaded files and demo records."
+    },
+    "/files/{fileId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/FileChunk" },
+      "description": "Chunked binary slices of uploaded files stored directly in Cloud Firestore."
+    },
+    "/activityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Audit logs for authentication, storage, and management actions."
+    },
+    "/systemMeta/{docId}": {
+      "schema": { "$ref": "#/entities/SystemMeta" },
+      "description": "Sentinel state for one-time demo seeding."
+    }
+  }
+}
